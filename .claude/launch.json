@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "site",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "8787", "--directory", "public"],
+      "port": 8787
+    },
+    {
+      "name": "split-game",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "8790", "--directory", "prototypes/tricount-split-game"],
+      "port": 8790
+    }
+  ]
+}
