@@ -10,11 +10,19 @@ export const isDemo = CAMPAIGN.mode !== 'live';
 const DB_KEY = 'splitgame:demo-db';
 const AN_KEY = 'splitgame:demo-analytics';
 
+// If the browser blocks storage (private window, school laptop, opened as a
+// file), keep the demo data in memory so the game still works to the end.
+const memory = {};
 function safeGet(key, fallback) {
-  try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
+  try {
+    const raw = localStorage.getItem(key);
+    if (raw != null) return JSON.parse(raw) ?? fallback;
+  } catch { /* blocked: use memory */ }
+  return key in memory ? JSON.parse(memory[key]) : fallback;
 }
 function safeSet(key, value) {
-  try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* storage blocked: demo just forgets */ }
+  memory[key] = JSON.stringify(value);
+  try { localStorage.setItem(key, memory[key]); } catch { /* blocked: memory only */ }
 }
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const randomId = () => (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2));

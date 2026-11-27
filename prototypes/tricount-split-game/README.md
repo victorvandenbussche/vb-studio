@@ -12,6 +12,14 @@ python -m http.server 8790
 
 Then open http://localhost:8790. The admin view is at http://localhost:8790/admin.html.
 
+## Share it (no server needed)
+
+`share/the-split-game.html` is the whole game in one file. Send it by email or USB; the other person double-clicks it to play. After changing the game, rebuild it with:
+
+```
+node build-share.mjs
+```
+
 ## What's where
 
 | File | What it does |
